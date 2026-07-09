@@ -1,6 +1,7 @@
 namespace ServiceItemApi.ServiceItemApi;
 
 using Microsoft.Inventory.Item;
+using Microsoft.Pricing.PriceList;
 
 page 50109 ItemAPI
 {
@@ -94,6 +95,10 @@ page 50109 ItemAPI
                 {
                     Caption = 'Unit Price';
                 }
+                field(sales_price; UnitPrice)
+                {
+                    Caption = 'Sales Price';
+                }
                 field(SystemId; Rec.SystemId)
                 {
                     Caption = 'System Id';
@@ -102,19 +107,43 @@ page 50109 ItemAPI
                 {
                     Caption = 'Item Category Code';
                 }
-                field(binFilter; Rec."Bin Filter")
-                {
-                    Caption = 'Bin Filter';
-                }
-                field(dateFilter; Rec."Date Filter")
-                {
-                    Caption = 'Date Filter';
-                }
-                field(variantFilter; Rec."Variant Filter")
-                {
-                    Caption = 'Variant Filter';
-                }
+            }
+            part(bincontents; "Item Bin Content API")
+            {
+                Caption = 'Bin Contents';
+                EntityName = 'bincontent';
+                EntitySetName = 'bincontentsv2';
+                SubPageLink = "Item No." = field("No.");
             }
         }
     }
+     trigger OnAfterGetRecord()
+    begin
+        Clear(ItemRec);
+        Clear(UnitPrice);
+
+
+        UnitPrice := GetUnitPriceFromPriceList(Rec."No.");
+
+    end;
+
+    local procedure GetUnitPriceFromPriceList(ItemNo: Code[20]): Decimal
+    var
+        PriceListLine: Record "Price List Line";
+    begin
+        if ItemNo = '' then
+            exit(0);
+
+        PriceListLine.SetRange("Price List Code", 'S00002');
+        PriceListLine.SetRange("Asset No.", ItemNo);
+
+        if PriceListLine.FindFirst() then
+            exit(PriceListLine."Unit Price");
+
+        exit(0);
+    end;
+
+    var
+        ItemRec: Record Item;
+        UnitPrice: Decimal;
 }

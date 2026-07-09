@@ -1,4 +1,5 @@
-.vscode
 .DS_Store
-.alpackages
+.alpackages/
+.snapshots/
 *.app
+.vscode/

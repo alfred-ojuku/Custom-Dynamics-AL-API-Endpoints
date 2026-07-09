@@ -1,6 +1,7 @@
 namespace ServiceItemApi.ServiceItemApi;
 
 using Microsoft.Service.Ledger;
+using Microsoft.Service.History;
 
 page 50110 "Service Ledger Entries API"
 {
@@ -294,7 +295,79 @@ page 50110 "Service Ledger Entries API"
                 {
                     Caption = 'Work Type Code';
                 }
+                field(yourReference; GetYourReference(Rec."Service Order No.", Rec."Document No."))
+                {
+                    Caption = 'Your Reference';
+                }
+                field(amountIncludingVAT; GetAmountIncludingVAT())
+                {
+                    Caption = 'Amount Including VAT';
+                }
             }
         }
     }
+    trigger OnAfterGetRecord()
+    begin
+        // Optional: Pre-load data if needed for performance
+    end;
+
+    local procedure GetYourReference(ServiceOrderNo: Code[20]; DocumentNo: Code[20]): Text[100]
+    var
+        ServiceInvoiceHeader: Record "Service Invoice Header";
+    begin
+        if ServiceOrderNo <> '' then begin
+            ServiceInvoiceHeader.SetRange("Order No.", ServiceOrderNo);
+            if ServiceInvoiceHeader.FindFirst() then
+                exit(ServiceInvoiceHeader."Your Reference");
+        end;
+        
+        if DocumentNo <> '' then begin
+            ServiceInvoiceHeader.SetRange("No.", DocumentNo);
+            if ServiceInvoiceHeader.FindFirst() then
+                exit(ServiceInvoiceHeader."Your Reference");
+        end;
+        
+        exit('');
+    end;
+
+    local procedure GetAmountIncludingVAT(): Decimal
+    var
+        ServiceInvoiceLine: Record "Service Invoice Line";
+        ServiceCrMemoLine: Record "Service Cr.Memo Line";
+        TotalAmount: Decimal;
+    begin
+        if Rec."Document Type" = Rec."Document Type"::"Credit Memo" then begin
+            ServiceCrMemoLine.Reset();
+
+            if Rec."Document No." <> '' then
+                ServiceCrMemoLine.SetRange("Document No.", Rec."Document No.");
+
+            if Rec."No." <> '' then
+                ServiceCrMemoLine.SetRange("No.", Rec."No.");
+
+            if ServiceCrMemoLine.FindSet() then begin
+                repeat
+                    TotalAmount += ServiceCrMemoLine."Amount Including VAT";
+                until ServiceCrMemoLine.Next() = 0;
+            end;
+
+            exit(TotalAmount);
+        end;
+
+        ServiceInvoiceLine.Reset();
+
+        if Rec."Service Order No." <> '' then
+            ServiceInvoiceLine.SetRange("Order No.", Rec."Service Order No.");
+
+        if Rec."No." <> '' then
+            ServiceInvoiceLine.SetRange("No.", Rec."No.");
+
+        if ServiceInvoiceLine.FindSet() then begin
+            repeat
+                TotalAmount += ServiceInvoiceLine."Amount Including VAT";
+            until ServiceInvoiceLine.Next() = 0;
+        end;
+
+        exit(TotalAmount);
+    end;
 }

@@ -175,6 +175,14 @@ page 50129 "Service Line"
                         QuantityOnAfterValidate();
                     end;
                 }
+                field("QtytoShip"; Rec."Qty. to Ship")
+                {
+                    ApplicationArea = Service;
+                }
+                field("QtytoInvoice"; Rec."Qty. to Invoice")
+                {
+                    ApplicationArea = Service;
+                }
                 field("ReservedQuantity"; Rec."Reserved Quantity")
                 {
                     ApplicationArea = Reservation;

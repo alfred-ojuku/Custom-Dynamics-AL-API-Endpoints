@@ -127,59 +127,135 @@ page 50101 "Bin Content API"
                 {
                     Caption = 'Quantity (Base)';
                 }
-                field(systemCreatedAt; Rec.SystemCreatedAt)
-                {
-                    Caption = 'SystemCreatedAt';
-                }
-                field(systemCreatedBy; Rec.SystemCreatedBy)
-                {
-                    Caption = 'SystemCreatedBy';
-                }
                 field(systemId; Rec.SystemId)
                 {
                     Caption = 'SystemId';
                 }
-                field(systemModifiedAt; Rec.SystemModifiedAt)
-                {
-                    Caption = 'SystemModifiedAt';
-                }
-                field(systemModifiedBy; Rec.SystemModifiedBy)
-                {
-                    Caption = 'SystemModifiedBy';
-                }
-                field(unitOfMeasureCode; Rec."Unit of Measure Code")
+                field(baseUnitCode; Rec."Unit of Measure Code")
                 {
                     Caption = 'Unit of Measure Code';
-                }
-                field(variantCode; Rec."Variant Code")
-                {
-                    Caption = 'Variant Code';
-                }
-                field(warehouseClassCode; Rec."Warehouse Class Code")
-                {
-                    Caption = 'Warehouse Class Code';
                 }
                 field(zoneCode; Rec."Zone Code")
                 {
                     Caption = 'Zone Code';
                 }
-                field(lotNoFilter; Rec."Lot No. Filter")
+                field(itemDescription; ItemDescription)
                 {
-                    Caption = 'Lot No. Filter';
+                    Caption = 'Item Description';
+                    Editable = false;
                 }
-                field(packageNoFilter; Rec."Package No. Filter")
+                field(itemType; ItemType)
                 {
-                    Caption = 'Package No. Filter';
+                    Caption = 'Item Type';
+                    Editable = false;
                 }
-                field(serialNoFilter; Rec."Serial No. Filter")
+                field(itemCategoryCode; ItemCategoryCode)
                 {
-                    Caption = 'Serial No. Filter';
+                    Caption = 'Item Category Code';
+                    Editable = false;
                 }
-                field(unitOfMeasureFilter; Rec."Unit of Measure Filter")
+                field(itemBlocked; ItemBlocked)
                 {
-                    Caption = 'Unit of Measure Filter';
+                    Caption = 'Item Blocked';
+                    Editable = false;
+                }
+                field(aftersalesBOM; Rec."Aftersales BOM")
+                {
+                    Caption = 'Aftersales BOM';
+                    Editable = false;
+                }
+                field(itemInventory; ItemInventory)
+                {
+                    Caption = 'Item Inventory';
+                    Editable = false;
+                }
+                field(unitPrice; UnitPrice)
+                {
+                    Caption = 'Unit Price';
+                    Editable = false;
+                }
+                field(unitCost; UnitCost)
+                {
+                    Caption = 'Unit Cost';
+                    Editable = false;
+                }
+                field(postingGroupCode; PostingGroupCode)
+                {
+                    Caption = 'Inventory Posting Group';
+                    Editable = false;
+                }
+                field(serviceBlocked; ServiceBlocked)
+                {
+                    Caption = 'Service Blocked';
+                    Editable = false;
+                }
+                field(serialized; Serialized)
+                {
+                    Caption = 'Serialized';
+                    Editable = false;
                 }
             }
         }
     }
+ trigger OnAfterGetRecord()
+    begin
+        Clear(ItemRec);
+
+        Clear(ItemDescription);
+        Clear(ItemType);
+        Clear(ItemCategoryCode);
+        Clear(ItemBlocked);
+        Clear(ItemInventory);
+        Clear(UnitPrice);
+        Clear(UnitCost);
+        Clear(BaseUnitCode);
+        Clear(PostingGroupCode);
+        Clear(ServiceBlocked);
+        Clear(Serialized);
+
+        UnitPrice := GetUnitPriceFromPriceList(Rec."Item No.");
+
+        if ItemRec.Get(Rec."Item No.") then begin
+            ItemDescription := ItemRec.Description;
+            ItemType := Format(ItemRec.Type);
+            ItemCategoryCode := ItemRec."Item Category Code";
+            ItemBlocked := ItemRec.Blocked;
+            ItemInventory := ItemRec.Inventory;
+            UnitCost := ItemRec."Unit Cost";
+            BaseUnitCode := ItemRec."Base Unit of Measure";
+            PostingGroupCode := ItemRec."Inventory Posting Group";
+            ServiceBlocked := ItemRec."Service Blocked";
+            Serialized := ItemRec."Serialized";
+        end;
+    end;
+
+    local procedure GetUnitPriceFromPriceList(ItemNo: Code[20]): Decimal
+    var
+        PriceListLine: Record "Price List Line";
+    begin
+        if ItemNo = '' then
+            exit(0);
+
+        PriceListLine.SetRange("Price List Code", 'S00002');
+        PriceListLine.SetRange("Asset No.", ItemNo);
+
+        if PriceListLine.FindFirst() then
+            exit(PriceListLine."Unit Price");
+
+        exit(0);
+    end;
+
+    var
+        ItemRec: Record Item;
+        ItemDescription: Text[100];
+        ItemType: Text[30];
+        ItemCategoryCode: Code[20];
+        ItemBlocked: Boolean;
+        ItemInventory: Decimal;
+        UnitPrice: Decimal;
+        UnitCost: Decimal;
+        BaseUnitCode: Code[10];
+        PostingGroupCode: Code[20];
+        ServiceBlocked: Boolean;
+        Serialized: Boolean;
 }
