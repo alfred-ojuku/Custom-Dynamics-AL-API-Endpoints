@@ -19,7 +19,6 @@ The extension currently targets:
 - `application`: `25.0.0.0`
 - `runtime`: `14.0`
 - object range: `50100` to `50149`
-- feature flags: `NoImplicitWith`
 
 The app metadata lives in [app.json](/Users/alfred/Documents/AL/ServiceItemApi/app.json:1). At the time of writing, the extension name is `RoamCoreAPI` and the package version is `1.0.0.22`.
 
