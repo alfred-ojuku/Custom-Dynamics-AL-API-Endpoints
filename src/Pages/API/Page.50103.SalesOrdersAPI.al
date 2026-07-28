@@ -165,4 +165,17 @@ page 50103 SalesOrdersAPI
             }
         }
     }
+
+    [ServiceEnabled]
+    procedure PostSalesOrder(var actionContext: WebServiceActionContext)
+    var
+        SalesOrderAPI: Codeunit "SalesOrderAPI";
+    begin
+        SalesOrderAPI.PostSalesOrder(Rec.SystemId);
+
+        actionContext.SetObjectType(ObjectType::Page);
+        actionContext.SetObjectId(Page::SalesOrdersAPI);
+        actionContext.AddEntityKey(Rec.FieldNo(SystemId), Rec.SystemId);
+        actionContext.SetResultCode(WebServiceActionResultCode::Updated);
+    end;
 }

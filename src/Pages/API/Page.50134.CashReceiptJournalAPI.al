@@ -23,17 +23,57 @@ page 50134 CashReceiptJournalAPI
         {
             repeater(General)
             {
-                field(accountId; Rec."Account Id")
+                field(postingDate; Rec."Posting Date")
                 {
-                    Caption = 'Account Id';
+                    Caption = 'Posting Date';
+                }
+                field(journalBatchName; Rec."Journal Batch Name")
+                {
+                    Caption = 'Journal Batch Name';
+                }
+                field(lineNo; Rec."Line No.")
+                {
+                    Caption = 'Line No.';
+                }
+                field(documentType; Rec."Document Type")
+                {
+                    Caption = 'Document Type';
+                }
+                field(documentNo; Rec."Document No.")
+                {
+                    Caption = 'Document No.';
+                }
+                field(accountType; Rec."Account Type")
+                {
+                    Caption = 'Account Type';
                 }
                 field(accountNo; Rec."Account No.")
                 {
                     Caption = 'Account No.';
                 }
-                field(accountType; Rec."Account Type")
+                field(accountId; Rec."Account Id")
                 {
-                    Caption = 'Account Type';
+                    Caption = 'Account Id';
+                }
+                field(balAccountType; Rec."Bal. Account Type")
+                {
+                    Caption = 'Bal. Account Type';
+                }
+                field(balAccountNo; Rec."Bal. Account No.")
+                {
+                    Caption = 'Bal. Account No.';
+                }
+                field(amount; Rec.Amount)
+                {
+                    Caption = 'Amount';
+                }
+                field(appliesToDocType; Rec."Applies-to Doc. Type")
+                {
+                    Caption = 'Applies-to Doc. Type';
+                }
+                field(appliesToDocNo; Rec."Applies-to Doc. No.")
+                {
+                    Caption = 'Applies-to Doc. No.';
                 }
                 field(additionalCurrencyPosting; Rec."Additional-Currency Posting")
                 {
@@ -59,10 +99,6 @@ page 50134 CashReceiptJournalAPI
                 {
                     Caption = 'Allow Zero-Amount Posting';
                 }
-                field(amount; Rec.Amount)
-                {
-                    Caption = 'Amount';
-                }
                 field(amountLCY; Rec."Amount (LCY)")
                 {
                     Caption = 'Amount (LCY)';
@@ -70,14 +106,6 @@ page 50134 CashReceiptJournalAPI
                 field(appliedAutomatically; Rec."Applied Automatically")
                 {
                     Caption = 'Applied Automatically';
-                }
-                field(appliesToDocNo; Rec."Applies-to Doc. No.")
-                {
-                    Caption = 'Applies-to Doc. No.';
-                }
-                field(appliesToDocType; Rec."Applies-to Doc. Type")
-                {
-                    Caption = 'Applies-to Doc. Type';
                 }
                 field(appliesToExtDocNo; Rec."Applies-to Ext. Doc. No.")
                 {
@@ -90,14 +118,6 @@ page 50134 CashReceiptJournalAPI
                 field(appliesToInvoiceId; Rec."Applies-to Invoice Id")
                 {
                     Caption = 'Applies-to Invoice Id';
-                }
-                field(balAccountNo; Rec."Bal. Account No.")
-                {
-                    Caption = 'Bal. Account No.';
-                }
-                field(balAccountType; Rec."Bal. Account Type")
-                {
-                    Caption = 'Bal. Account Type';
                 }
                 field(balGenBusPostingGroup; Rec."Bal. Gen. Bus. Posting Group")
                 {
@@ -311,14 +331,6 @@ page 50134 CashReceiptJournalAPI
                 {
                     Caption = 'Document Date';
                 }
-                field(documentNo; Rec."Document No.")
-                {
-                    Caption = 'Document No.';
-                }
-                field(documentType; Rec."Document Type")
-                {
-                    Caption = 'Document Type';
-                }
                 field(dueDate; Rec."Due Date")
                 {
                     Caption = 'Due Date';
@@ -527,10 +539,6 @@ page 50134 CashReceiptJournalAPI
                 {
                     Caption = 'Journal Batch Id';
                 }
-                field(journalBatchName; Rec."Journal Batch Name")
-                {
-                    Caption = 'Journal Batch Name';
-                }
                 field(journalTemplateName; Rec."Journal Template Name")
                 {
                     Caption = 'Journal Template Name';
@@ -542,10 +550,6 @@ page 50134 CashReceiptJournalAPI
                 field(lastModifiedDateTime; Rec."Last Modified DateTime")
                 {
                     Caption = 'Last Modified DateTime';
-                }
-                field(lineNo; Rec."Line No.")
-                {
-                    Caption = 'Line No.';
                 }
                 field(linkedSystemID; Rec."Linked System ID")
                 {
@@ -646,10 +650,6 @@ page 50134 CashReceiptJournalAPI
                 field(pmtDiscountDate; Rec."Pmt. Discount Date")
                 {
                     Caption = 'Pmt. Discount Date';
-                }
-                field(postingDate; Rec."Posting Date")
-                {
-                    Caption = 'Posting Date';
                 }
                 field(postingGroup; Rec."Posting Group")
                 {
@@ -886,4 +886,17 @@ page 50134 CashReceiptJournalAPI
             }
         }
     }
+
+    [ServiceEnabled]
+    procedure PostJournal(var actionContext: WebServiceActionContext)
+    var
+        CashReceiptJournalAPI: Codeunit "CashReceiptJournalAPI";
+    begin
+        CashReceiptJournalAPI.PostCashReceiptJournalLine(Rec.SystemId);
+
+        actionContext.SetObjectType(ObjectType::Page);
+        actionContext.SetObjectId(Page::CashReceiptJournalAPI);
+        actionContext.AddEntityKey(Rec.FieldNo(SystemId), Rec.SystemId);
+        actionContext.SetResultCode(WebServiceActionResultCode::Updated);
+    end;
 }
