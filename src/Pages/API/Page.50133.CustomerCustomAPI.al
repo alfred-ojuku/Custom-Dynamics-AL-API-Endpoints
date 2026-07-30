@@ -313,10 +313,6 @@ page 50133 CustomerCustomAPI
                 {
                     Caption = 'Invoice Amounts';
                 }
-                field(invoiceCopies; Rec."Invoice Copies")
-                {
-                    Caption = 'Invoice Copies';
-                }
                 field(invoiceDiscCode; Rec."Invoice Disc. Code")
                 {
                     Caption = 'Invoice Disc. Code';
