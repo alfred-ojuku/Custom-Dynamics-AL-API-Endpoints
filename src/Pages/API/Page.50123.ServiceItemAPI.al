@@ -1,7 +1,7 @@
 page 50123 "Service Item API"
 {
     APIGroup = 'roamcore';
-    APIPublisher = 'Alfred';
+    APIPublisher = 'developers';
     APIVersion = 'v1.0';
     ApplicationArea = All;
     Caption = 'serviceItemAPI';

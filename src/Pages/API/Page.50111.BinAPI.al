@@ -5,7 +5,7 @@ using Microsoft.Warehouse.Structure;
 page 50111 BinAPI
 {
     APIGroup = 'roamcore';
-    APIPublisher = 'Alfred';
+    APIPublisher = 'developers';
     APIVersion = 'v1.0';
     ApplicationArea = All;
     Caption = 'binAPI';

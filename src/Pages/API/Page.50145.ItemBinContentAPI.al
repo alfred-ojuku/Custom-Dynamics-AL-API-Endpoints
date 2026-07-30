@@ -5,7 +5,7 @@ using Microsoft.Warehouse.Structure;
 page 50145 "Item Bin Content API"
 {
     APIGroup = 'roamcore';
-    APIPublisher = 'Alfred';
+    APIPublisher = 'developers';
     APIVersion = 'v1.0';
     ApplicationArea = All;
     Caption = 'itemBinContentAPI';

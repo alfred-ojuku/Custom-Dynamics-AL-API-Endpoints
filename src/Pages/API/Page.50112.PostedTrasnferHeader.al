@@ -5,7 +5,7 @@ using Microsoft.Inventory.Transfer;
 page 50112 PostedTrasnferHeader
 {
     APIGroup = 'roamcore';
-    APIPublisher = 'Alfred';
+    APIPublisher = 'developers';
     APIVersion = 'v1.0';
     ApplicationArea = All;
     Caption = 'postedTransferHeader';

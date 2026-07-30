@@ -5,7 +5,7 @@ using Microsoft.Sales.Document;
 page 50107 SalesLineAPI
 {
     APIGroup = 'roamcore';
-    APIPublisher = 'Alfred';
+    APIPublisher = 'developers';
     APIVersion = 'v1.0';
     ApplicationArea = All;
     Caption = 'salesLineAPI';

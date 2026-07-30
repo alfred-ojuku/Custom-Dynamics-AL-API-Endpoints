@@ -2,7 +2,7 @@ page 50137 ServiceOrderLineAPI
 {
 
     APIGroup = 'roamcore';
-    APIPublisher = 'Alfred';
+    APIPublisher = 'developers';
     APIVersion = 'v1.0';
     ApplicationArea = All;
 

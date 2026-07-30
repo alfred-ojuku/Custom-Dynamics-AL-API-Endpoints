@@ -5,7 +5,7 @@ using Microsoft.Inventory.Ledger;
 page 50106 ItemLedgerEntriesAPI
 {
     APIGroup = 'roamcore';
-    APIPublisher = 'Alfred';
+    APIPublisher = 'developers';
     APIVersion = 'v1.0';
     ApplicationArea = All;
     Caption = 'itemLedgerEntriesAPI';

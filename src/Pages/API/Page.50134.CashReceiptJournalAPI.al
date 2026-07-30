@@ -1,7 +1,7 @@
 page 50134 CashReceiptJournalAPI
 {
     APIGroup = 'roamcore';
-    APIPublisher = 'Alfred';
+    APIPublisher = 'developers';
     APIVersion = 'v1.0';
     ApplicationArea = All;
     Caption = 'cashReceiptJournal';

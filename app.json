@@ -2,7 +2,7 @@
   "id": "eb369621-f952-490a-9706-50c26df1833d",
   "name": "RoamCoreAPI",
   "publisher": "Default Publisher",
-  "version": "1.0.0.23",
+  "version": "1.0.0.24",
   "brief": "Custom Business Central API for Roam",
   "description": "Provides custom API pages for customer data in RoamCore.",
   "privacyStatement": "",
@@ -16,6 +16,12 @@
       "publisher": "Cyber Craft",
       "name": "RoamTims",
       "version": "1.0.0.26"
+    },
+    {
+      "id": "7047e6cd-480e-4316-a7b3-d62954f0ebe6",
+      "publisher": "Sylvia Kyalo",
+      "name": "SylviaExtensions",
+      "version": "1.0.0.2"
     }
   ],
   "screenshots": [],

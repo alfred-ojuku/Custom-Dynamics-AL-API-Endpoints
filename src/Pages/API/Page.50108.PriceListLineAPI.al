@@ -5,7 +5,7 @@ using Microsoft.Pricing.PriceList;
 page 50108 PriceListLineAPI
 {
     APIGroup = 'roamcore';
-    APIPublisher = 'Alfred';
+    APIPublisher = 'developers';
     APIVersion = 'v1.0';
     ApplicationArea = All;
     Caption = 'priceListLineAPI';

@@ -5,7 +5,7 @@ using Microsoft.Inventory.Tracking;
 page 50104 entrysummary
 {
     APIGroup = 'roamcore';
-    APIPublisher = 'Alfred';
+    APIPublisher = 'developers';
     APIVersion = 'v1.0';
     ApplicationArea = All;
     Caption = 'entrysummary';

@@ -1,7 +1,7 @@
 page 50133 CustomerCustomAPI
 {
     APIGroup = 'roamcore';
-    APIPublisher = 'Alfred';
+    APIPublisher = 'developers';
     APIVersion = 'v1.0';
     ApplicationArea = All;
     Caption = 'CustomerCustomAPI';

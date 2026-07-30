@@ -5,7 +5,7 @@ using Microsoft.Inventory.Tracking;
 page 50105 ReservationEntryAPI
 {
     APIGroup = 'roamcore';
-    APIPublisher = 'Alfred';
+    APIPublisher = 'developers';
     APIVersion = 'v1.0';
     ApplicationArea = All;
     Caption = 'reservationEntryAPI';

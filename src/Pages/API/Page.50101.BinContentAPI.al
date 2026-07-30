@@ -1,7 +1,7 @@
 page 50101 "Bin Content API"
 {
     APIGroup = 'roamcore';
-    APIPublisher = 'Alfred';
+    APIPublisher = 'developers';
     APIVersion = 'v1.0';
     ApplicationArea = All;
     Caption = 'binContentAPI';

@@ -5,7 +5,7 @@ using Microsoft.Foundation.NoSeries;
 page 50142 "Number Series Lines"
 {
     APIGroup = 'roamcore';
-    APIPublisher = 'Alfred';
+    APIPublisher = 'developers';
     APIVersion = 'v1.0';
     ApplicationArea = All;
     Caption = 'numberSeriesLines';

@@ -1,7 +1,7 @@
 page 50131 "Transfer Order Lines"
 {
     APIGroup = 'roamcore';
-    APIPublisher = 'Alfred';
+    APIPublisher = 'developers';
     APIVersion = 'v1.0';
     ApplicationArea = All;
     Caption = 'transferOrderLines';

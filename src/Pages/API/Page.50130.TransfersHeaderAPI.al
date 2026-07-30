@@ -1,7 +1,7 @@
 page 50130 "Transfers Header API"
 {
     APIGroup = 'roamcore';
-    APIPublisher = 'Alfred';
+    APIPublisher = 'developers';
     APIVersion = 'v1.0';
     ApplicationArea = All;
     Caption = 'transfersHeader';

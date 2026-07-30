@@ -5,7 +5,7 @@ using Microsoft.Finance.Dimension;
 page 50143 "Default Dimension API"
 {
     APIGroup = 'roamcore';
-    APIPublisher = 'Alfred';
+    APIPublisher = 'developers';
     APIVersion = 'v1.0';
     ApplicationArea = All;
     Caption = 'locationAPI';

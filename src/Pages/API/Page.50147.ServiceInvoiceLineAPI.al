@@ -6,7 +6,7 @@ using Microsoft.Service.History;
 page 50147 ServiceInvoiceLineAPI
 {
     APIGroup = 'roamcore';
-    APIPublisher = 'Alfred';
+    APIPublisher = 'developers';
     APIVersion = 'v1.0';
     ApplicationArea = All;
     Caption = 'serviceInvoiceLineAPI';

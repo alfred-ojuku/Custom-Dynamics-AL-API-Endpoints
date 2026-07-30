@@ -6,7 +6,7 @@ using Microsoft.Pricing.PriceList;
 page 50109 ItemAPI
 {
     APIGroup = 'roamcore';
-    APIPublisher = 'Alfred';
+    APIPublisher = 'developers';
     APIVersion = 'v1.0';
     ApplicationArea = All;
     Caption = 'itemAPI';
